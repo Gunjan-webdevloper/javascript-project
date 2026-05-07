@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Payments - Genz Spark</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .payment-card { border: 1px solid var(--border); transition: border-color 0.3s, transform 0.3s; }
+        .payment-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .payment-logo { width: 50px; height: 35px; border-radius: 4px; background: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .payment-card.default { border-color: var(--success); background: rgba(16, 185, 129, 0.05); }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container nav-wrapper">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <div style="width: 32px; height: 32px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-family: 'Poppins';">G</div>
+                <span class="text-white">Genz <span class="text-primary">Spark</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="text-primary-light font-weight-bold"><i class="fas fa-arrow-left"></i> Back to Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container section-padding" style="margin-top: 80px;">
+        <div class="max-w-800 mx-auto fade-in-section is-visible">
+            <div class="d-flex justify-between align-center mb-4">
+                <h2 class="text-3xl m-0">Payment Methods</h2>
+                <button class="btn btn-primary btn-sm" onclick="openAddModal()"><i class="fas fa-list"></i> Select Method</button>
+            </div>
+            
+            <div id="payments-list" class="d-flex flex-column gap-3">
+                <!-- Populated by JS -->
+            </div>
+            
+            <div class="mt-5 text-center">
+                <button class="btn btn-outline" onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Payment Modal -->
+    <div id="add-payment-modal" class="modal-overlay" style="opacity: 0; visibility: hidden; transition: all 0.3s ease; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; display: flex; align-items: center; justify-content: center;">
+        <div class="modal card p-4 max-w-400 w-100" style="transform: scale(0.9); transition: transform 0.3s ease;">
+            <h3 class="mb-3 text-xl">Select Payment Method</h3>
+            <form id="add-payment-form">
+                <div class="form-group">
+                    <label>Method Type</label>
+                    <div class="d-flex flex-column gap-2 mt-2">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                            <input type="radio" name="pay-type" value="Google Pay" checked style="width: 16px; height: 16px; accent-color: var(--primary);">
+                            <span>Google Pay</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                            <input type="radio" name="pay-type" value="PhonePe" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                            <span>PhonePe</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                            <input type="radio" name="pay-type" value="UPI ID" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                            <span>Via UPI ID</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                            <input type="radio" name="pay-type" value="QR Code" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                            <span>QR Code</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Details</label>
+                    <input type="text" id="pay-details" class="form-control" placeholder="e.g. UPI ID or Scan Note" required>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <button type="button" class="btn btn-secondary flex-1" onclick="closeAddModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary flex-1">Save Method</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let payments = [];
+
+        function loadPayments() {
+            const userStr = sessionStorage.getItem('gs_current_user');
+            if (!userStr) {
+                alert("Please log in first to manage payments.");
+                window.location.href = 'index.html';
+                return;
+            }
+            const userId = JSON.parse(userStr).id;
+            
+            const allPayments = JSON.parse(localStorage.getItem('gs_payments') || '{}');
+            payments = allPayments[userId] || [
+                { id: 1, type: 'Google Pay', details: 'user@okaxis', default: true },
+                { id: 2, type: 'UPI ID', details: 'user@upi', default: false }
+            ];
+            
+            renderPayments();
+        }
+
+        function getLogo(type) {
+            switch(type) {
+                case 'Google Pay': return '<i class="fab fa-google-pay" style="color: #ea4335; font-size: 24px;"></i>';
+                case 'PhonePe': return '<span style="font-weight:bold; color:#5f259f; font-size:12px;">PhonePe</span>';
+                case 'UPI ID': return '<i class="fas fa-mobile-alt text-primary" style="font-size: 20px;"></i>';
+                case 'QR Code': return '<i class="fas fa-qrcode text-primary" style="font-size: 20px;"></i>';
+                default: return '<i class="fas fa-wallet text-muted"></i>';
+            }
+        }
+
+        function renderPayments() {
+            const list = document.getElementById('payments-list');
+            if (payments.length === 0) {
+                list.innerHTML = '<div class="card p-5 text-center text-muted">No payment methods found. Add one to get started!</div>';
+                return;
+            }
+
+            list.innerHTML = payments.map(p => `
+                <div class="card p-3 payment-card d-flex justify-between align-center ${p.default ? 'default' : ''}">
+                    <div class="d-flex gap-3 align-center">
+                        <div class="payment-logo">${getLogo(p.type)}</div>
+                        <div>
+                            <h4 class="text-sm m-0">${p.type} ${p.default ? '<span class="badge bg-success text-white text-xs ml-2">Default</span>' : ''}</h4>
+                            <p class="text-muted text-xs m-0">${p.details}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        ${!p.default ? `<button class="btn btn-outline btn-sm py-1 px-2" onclick="setDefault(${p.id})">Set Default</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function savePayments() {
+            const userStr = sessionStorage.getItem('gs_current_user');
+            if (!userStr) return;
+            const userId = JSON.parse(userStr).id;
+            
+            const allPayments = JSON.parse(localStorage.getItem('gs_payments') || '{}');
+            allPayments[userId] = payments;
+            localStorage.setItem('gs_payments', JSON.stringify(allPayments));
+            renderPayments();
+        }
+
+        function setDefault(id) {
+            payments.forEach(p => p.default = (p.id === id));
+            savePayments();
+        }
+
+
+        function openAddModal() {
+            const modal = document.getElementById('add-payment-modal');
+            modal.style.opacity = '1';
+            modal.style.visibility = 'visible';
+            modal.querySelector('.modal').style.transform = 'scale(1)';
+        }
+
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-payment-modal');
+            modal.style.opacity = '0';
+            modal.style.visibility = 'hidden';
+            modal.querySelector('.modal').style.transform = 'scale(0.9)';
+            setTimeout(() => document.getElementById('add-payment-form').reset(), 300);
+        }
+
+        document.getElementById('add-payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = document.querySelector('input[name="pay-type"]:checked').value;
+            const details = document.getElementById('pay-details').value;
+            
+            payments.push({
+                id: Date.now(),
+                type,
+                details,
+                default: payments.length === 0
+            });
+            
+            savePayments();
+            closeAddModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', loadPayments);
+    </script>
+</body>
+</html>

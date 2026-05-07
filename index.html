@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genz Spark - Empowering Ideas. Backing Dreams.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-wrapper">
+            <div class="logo" onclick="app.navigate('home')">
+                <div
+                    style="width: 32px; height: 32px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-family: 'Poppins';">
+                    G</div>
+                <span class="text-white">Genz <span class="text-primary">Spark</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-page="home">Home</a></li>
+                <li><a href="#" data-page="gallery">Explore Projects</a></li>
+                <li id="nav-start-campaign"><a href="#" data-page="campaign-wizard">Start Campaign</a></li>
+                <li><a href="#" data-page="about">About Us</a></li>
+                <li><a href="#" data-page="contact">Contact Us</a></li>
+                <li id="nav-dashboard"><a href="#" data-page="dashboard"
+                        class="text-primary-light font-weight-bold">Dashboard</a></li>
+            </ul>
+            <div class="nav-right d-flex gap-3 align-center">
+                <span id="user-greeting" class="text-sm font-weight-bold" style="display: none;"></span>
+                <button class="btn btn-secondary btn-sm" id="btn-login"
+                    onclick="app.navigate('auth'); app.toggleAuth('login')">Log In</button>
+                <button class="btn btn-primary btn-sm" id="btn-signup"
+                    onclick="app.navigate('auth'); app.toggleAuth('signup')">Sign Up</button>
+                <button class="btn btn-secondary btn-sm" id="btn-logout" style="display: none;"
+                    onclick="app.logout()">Log Out</button>
+                <div class="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <header class="hero"
+                style="background-image: url('images/hero-bg.png?v=2'); background-position: center bottom;">
+                <div class="container hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star text-primary"></i> <span class="text-secondary text-sm">TURNING PASSION
+                            PROJECTS INTO FUNDED SUCCESS STORIES</span>
+                    </div>
+                    <h1 class="text-4xl mb-4 max-w-600" style="line-height: 1.2;">
+                        Build, Launch and <br> <span class="text-gradient text-4xl">Scale Your Idea</span> <br> with
+                        Confidence
+                    </h1>
+                    <p class="text-muted mb-5 max-w-600 text-lg">We connect you with the investors who make it happen.
+                    </p>
+                    <div class="d-flex gap-4">
+                        <button class="btn btn-primary btn-lg" onclick="app.navigate('campaign-wizard')">Start a
+                            Campaign <i class="fas fa-arrow-right"></i></button>
+                        <button class="btn btn-secondary btn-lg" onclick="app.navigate('gallery')">Explore Projects <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="container section-padding fade-in-section">
+                <div class="d-flex justify-between align-center mb-5">
+                    <div class="d-flex align-center gap-2">
+                        <i class="fas fa-sparkles text-primary-light"></i>
+                        <h2 class="text-2xl">Featured Projects</h2>
+                    </div>
+                    <a href="#" class="text-primary text-sm hover-text-primary" onclick="app.navigate('gallery')">View
+                        all projects <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="projects-grid" id="featured-projects">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <section class="container section-padding border-top border-light fade-in-section">
+                <div class="grid-4-col">
+                    <div class="stat-item card">
+                        <i class="fas fa-rocket stat-icon"></i>
+                        <h3 class="text-3xl mb-2">1,248+</h3>
+                        <p class="text-primary text-sm mb-2 font-weight-bold">Projects Live</p>
+                        <p class="text-muted text-xs">Innovative ideas working towards a better tomorrow.</p>
+                    </div>
+                    <div class="stat-item card">
+                        <i class="fas fa-trophy stat-icon"></i>
+                        <h3 class="text-3xl mb-2 position-relative d-inline-block">
+                            78%
+                            <div class="success-rate-bar"></div>
+                        </h3>
+                        <p class="text-primary-light text-sm mb-2 font-weight-bold">Success Rate</p>
+                        <p class="text-muted text-xs">Projects that reach their funding goals successfully.</p>
+                    </div>
+                    <div class="stat-item card">
+                        <i class="fas fa-users stat-icon"></i>
+                        <h3 class="text-3xl mb-2">15,430+</h3>
+                        <p class="text-primary text-sm mb-2 font-weight-bold">Investors</p>
+                        <p class="text-muted text-xs">Backers and investors empowering creators worldwide.</p>
+                    </div>
+                    <div class="stat-item card">
+                        <i class="fas fa-dollar-sign stat-icon"></i>
+                        <h3 class="text-3xl mb-2">$28.6M+</h3>
+                        <p class="text-primary-light text-sm mb-2 font-weight-bold">Total Funded</p>
+                        <p class="text-muted text-xs">Capital pledged to turn ideas into real world impact.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container section-padding fade-in-section overflow-hidden">
+                <div class="text-center mb-5">
+                    <h2 class="text-3xl mb-2">What People Are Saying</h2>
+                    <div style="width: 60px; height: 3px; background: var(--gradient-primary); margin: 0 auto;"></div>
+                </div>
+                <div class="marquee-container">
+                    <div class="marquee-track">
+                        <div class="testimonial-card card">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <div class="stars mb-3 text-right"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-muted text-sm mb-4" style="min-height: 80px;">"Genz Spark helped me turn my
+                                idea into something real. The support from investors and the community was incredible!"
+                            </p>
+                            <div class="d-flex align-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                                    alt="Arjun Mehta"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 class="text-sm">Arjun Mehta</h4>
+                                    <p class="text-xs text-muted">Founder, EduBridge</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card card">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <div class="stars mb-3 text-right"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-muted text-sm mb-4" style="min-height: 80px;">"From day one, I felt like I
+                                had a partner in my journey. We reached our goal and beyond. Highly recommend!"</p>
+                            <div class="d-flex align-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                                    alt="Neha Sharma"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 class="text-sm">Neha Sharma</h4>
+                                    <p class="text-xs text-muted">Founder, GreenLoop</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card card">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <div class="stars mb-3 text-right"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-muted text-sm mb-4" style="min-height: 80px;">"The platform is easy to use,
+                                and the visibility we gained was amazing. Genz Spark truly believes in creators."</p>
+                            <div class="d-flex align-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                                    alt="Rohan Das"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 class="text-sm">Rohan Das</h4>
+                                    <p class="text-xs text-muted">Founder, Soundify</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Duplicated for infinite scroll -->
+                        <div class="testimonial-card card">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <div class="stars mb-3 text-right"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-muted text-sm mb-4" style="min-height: 80px;">"Genz Spark helped me turn my
+                                idea into something real. The support from investors and the community was incredible!"
+                            </p>
+                            <div class="d-flex align-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                                    alt="Arjun Mehta"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 class="text-sm">Arjun Mehta</h4>
+                                    <p class="text-xs text-muted">Founder, EduBridge</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card card">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <div class="stars mb-3 text-right"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-muted text-sm mb-4" style="min-height: 80px;">"From day one, I felt like I
+                                had a partner in my journey. We reached our goal and beyond. Highly recommend!"</p>
+                            <div class="d-flex align-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                                    alt="Neha Sharma"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 class="text-sm">Neha Sharma</h4>
+                                    <p class="text-xs text-muted">Founder, GreenLoop</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card card">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <div class="stars mb-3 text-right"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-muted text-sm mb-4" style="min-height: 80px;">"The platform is easy to use,
+                                and the visibility we gained was amazing. Genz Spark truly believes in creators."</p>
+                            <div class="d-flex align-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                                    alt="Rohan Das"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 class="text-sm">Rohan Das</h4>
+                                    <p class="text-xs text-muted">Founder, Soundify</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container section-padding fade-in-section">
+                <div class="card p-5 d-flex justify-between align-center flex-wrap gap-4"
+                    style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(11, 14, 20, 1) 100%);">
+                    <div class="d-flex gap-4 align-center">
+                        <div
+                            style="width: 80px; height: 80px; background: rgba(59, 130, 246, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-rocket fa-2x text-primary-light"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl mb-2">Ready to bring your idea to life?</h2>
+                            <p class="text-muted text-sm">Start your campaign today and connect with investors who
+                                believe in your vision.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-lg" onclick="app.navigate('campaign-wizard')">Start a Campaign <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <header class="hero"
+                style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80'); padding: 180px 0 120px;">
+                <div class="container hero-content text-left">
+                    <h1 class="text-4xl mb-4">About <span class="text-gradient">Genz Spark</span></h1>
+                    <p class="text-xl font-weight-bold mb-3 max-w-600">Empowering ideas. Backing dreams.<br>Building the
+                        future together.</p>
+                    <p class="text-muted max-w-600">Genz Spark is a crowdfunding platform built for dreamers, doers, and
+                        changemakers. We connect innovative ideas with the right support to turn passion into impact.
+                    </p>
+                </div>
+            </header>
+
+            <section class="container section-padding">
+                <div class="grid-2-col align-center">
+                    <div class="card p-0" style="overflow: hidden; position: relative;">
+                        <img src="story.jpeg" alt="Neon G" style="width: 100%; height: 350px; object-fit: cover;">
+                        <div class="position-absolute"
+                            style="top: 0; left: 0; width: 100%; height: 100%; background: rgba(139, 92, 246, 0.2); mix-blend-mode: overlay;">
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl mb-4">Our Story</h2>
+                        <p class="text-muted text-sm mb-3">Genz Spark was born from a simple belief - that every great
+                            idea deserves a chance. We saw countless passionate creators struggle to find resources,
+                            guidance, and the right audience to back their vision. So we built a platform that removes
+                            barriers and brings together innovators and supporters to create real-world change.</p>
+                        <p class="text-muted text-sm">Today, we're proud to be home to thousands of campaigns that are
+                            shaping a better tomorrow.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container section-padding">
+                <div class="grid-2-col">
+                    <div class="card p-5 d-flex gap-4">
+                        <i class="fas fa-bullseye fa-3x text-primary-light"></i>
+                        <div>
+                            <h3 class="mb-3 text-xl">Our Mission</h3>
+                            <p class="text-muted text-sm">To empower individuals to turn their ideas into reality by
+                                providing the tools, community, and funding they need to succeed.</p>
+                        </div>
+                    </div>
+                    <div class="card p-5 d-flex gap-4">
+                        <i class="fas fa-eye fa-3x text-primary-light"></i>
+                        <div>
+                            <h3 class="mb-3 text-xl">Our Vision</h3>
+                            <p class="text-muted text-sm">A world where innovation thrives, every voice is heard, and
+                                bold ideas create lasting impact for generations to come.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container section-padding">
+                <div class="text-center mb-5">
+                    <h2 class="text-3xl mb-2">How Genz Spark Works</h2>
+                    <div style="width: 60px; height: 3px; background: var(--gradient-primary); margin: 0 auto;"></div>
+                </div>
+                <div class="grid-4-col position-relative">
+                    <div class="position-absolute"
+                        style="top: 40px; left: 10%; right: 10%; border-top: 2px dashed var(--border-light); z-index: 1;">
+                    </div>
+
+                    <div class="how-step">
+                        <div class="how-icon-wrapper bg-main">
+                            <i class="fas fa-lightbulb"></i>
+                            <div class="how-number">1</div>
+                        </div>
+                        <h4 class="mb-2">Share Your Idea</h4>
+                        <p class="text-xs text-muted">Create your campaign and tell the world about your vision, goals,
+                            and how you'll make an impact.</p>
+                    </div>
+                    <div class="how-step">
+                        <div class="how-icon-wrapper bg-main">
+                            <i class="fas fa-users"></i>
+                            <div class="how-number">2</div>
+                        </div>
+                        <h4 class="mb-2">Get Backed</h4>
+                        <p class="text-xs text-muted">Connect with a community of supporters who believe in your idea
+                            and want to see it succeed.</p>
+                    </div>
+                    <div class="how-step">
+                        <div class="how-icon-wrapper bg-main">
+                            <i class="fas fa-rocket"></i>
+                            <div class="how-number">3</div>
+                        </div>
+                        <h4 class="mb-2">Bring It To Life</h4>
+                        <p class="text-xs text-muted">Use the funds and resources to build, launch, and grow your
+                            project.</p>
+                    </div>
+                    <div class="how-step">
+                        <div class="how-icon-wrapper bg-main">
+                            <i class="fas fa-magic"></i>
+                            <div class="how-number">4</div>
+                        </div>
+                        <h4 class="mb-2">Create Impact</h4>
+                        <p class="text-xs text-muted">Make a difference and inspire others with your success story. The
+                            cycle continues.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container section-padding">
+                <div class="text-center mb-5">
+                    <h2 class="text-3xl mb-2">Our Team</h2>
+                    <div style="width: 60px; height: 3px; background: var(--gradient-primary); margin: 0 auto;"></div>
+                </div>
+                <div class="grid-2-col">
+                    <div class="card p-4 d-flex gap-4">
+                        <img src="harshita.jpeg" alt="Harshita Bhardwaj" class="border-radius-md"
+                            style="width: 150px; height: 150px; object-fit: cover;">
+                        <div>
+                            <h3 class="mb-1">Harshita Bhardwaj</h3>
+                            <p class="text-primary-light text-sm mb-3">Co-creator & Developer</p>
+                            <p class="text-muted text-xs mb-3">Harshita Bhardwaj is also a co-creator and developer of
+                                this platform, who played an equally important role in designing and developing the
+                                website. She contributed to the planning, layout design, and functionality of the
+                                platform. Her efforts helped ensure that the platform is user-friendly, practical, and
+                                aligned with the goal of supporting innovative ideas.</p>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-icon" style="width: 30px; height: 30px; font-size: 0.8rem;"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon" style="width: 30px; height: 30px; font-size: 0.8rem;"><i
+                                        class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-4 d-flex gap-4">
+                        <img src="gunjan .jpeg" alt="Gunjan juneja" class="border-radius-md"
+                            style="width: 150px; height: 150px; object-fit: cover;">
+                        <div>
+                            <h3 class="mb-1">Gunjan juneja</h3>
+                            <p class="text-primary-light text-sm mb-3">Co-creator & Developer</p>
+                            <p class="text-muted text-xs mb-3">Gunjan juneja is a co-creator and developer of this
+                                platform, who contributed equally to the design and development of the website. With a
+                                strong interest in web development, Gunjan worked on building the structure, features,
+                                and overall user experience. The focus was on creating a clean, responsive, and
+                                easy-to-use interface for both creators and backers.</p>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-icon" style="width: 30px; height: 30px; font-size: 0.8rem;"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon" style="width: 30px; height: 30px; font-size: 0.8rem;"><i
+                                        class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Explore Projects Page -->
+        <section id="gallery-page" class="page container section-padding">
+            <div class="mb-5">
+                <h1 class="text-4xl mb-2">Explore <span class="text-primary-light">Projects</span></h1>
+                <p class="text-gradient font-weight-bold" style="font-size: 1.1rem; letter-spacing: 0.5px;">Discover
+                    innovative ideas and support the next big thing.</p>
+            </div>
+
+            <div class="grid-4-col mb-5">
+                <div class="card p-4 text-center">
+                    <i class="fas fa-rocket text-primary-light text-2xl mb-2"></i>
+                    <h3 class="text-2xl mb-1">1,248+</h3>
+                    <p class="text-primary text-xs font-weight-bold mb-1">Projects Live</p>
+                    <p class="text-muted text-xs m-0">Innovative ideas working towards a better tomorrow.</p>
+                </div>
+                <div class="card p-4 text-center">
+                    <i class="fas fa-trophy text-primary-light text-2xl mb-2"></i>
+                    <h3 class="text-2xl mb-1">78%</h3>
+                    <p class="text-primary-light text-xs font-weight-bold mb-1">Success Rate</p>
+                    <p class="text-muted text-xs m-0">Projects that reach their funding goals successfully.</p>
+                </div>
+                <div class="card p-4 text-center">
+                    <i class="fas fa-users text-primary-light text-2xl mb-2"></i>
+                    <h3 class="text-2xl mb-1">15,430+</h3>
+                    <p class="text-primary text-xs font-weight-bold mb-1">Investors</p>
+                    <p class="text-muted text-xs m-0">Backers and investors empowering creators worldwide.</p>
+                </div>
+                <div class="card p-4 text-center">
+                    <i class="fas fa-dollar-sign text-primary-light text-2xl mb-2"></i>
+                    <h3 class="text-2xl mb-1">$28.6M+</h3>
+                    <p class="text-primary-light text-xs font-weight-bold mb-1">Total Funded</p>
+                    <p class="text-muted text-xs m-0">Capital pledged to turn ideas into real world impact.</p>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-4 justify-between mb-5">
+                <div class="position-relative flex-grow-1" style="max-width: 400px;">
+                    <i class="fas fa-search position-absolute text-muted"
+                        style="left: 1rem; top: 50%; transform: translateY(-50%);"></i>
+                    <input type="text" id="search-projects" class="form-control"
+                        placeholder="Search projects, categories or creators..." style="padding-left: 2.5rem;"
+                        oninput="app.renderGallery()">
+                </div>
+                <div class="d-flex gap-3 flex-wrap">
+                    <select id="filter-category" class="form-control" style="width: 180px;"
+                        onchange="app.renderGallery()">
+                        <option value="All">All Categories</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Creativity">Creativity</option>
+                        <option value="Sustainability">Sustainability</option>
+                        <option value="Health">Health</option>
+                        <option value="Education">Education</option>
+                    </select>
+                    <select id="sort-projects" class="form-control" style="width: 180px;"
+                        onchange="app.renderGallery()">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Recently Added</option>
+                        <option value="funded">Most Funded</option>
+                        <option value="ending">Ending Soon</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="gallery-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Start Campaign Wizard Page -->
+        <section id="campaign-wizard-page" class="page container section-padding">
+            <div class="mb-5">
+                <h1 class="text-4xl mb-2">Start Your Campaign <br> <span class="text-primary-light">and Bring Ideas to
+                        Life</span></h1>
+                <p class="text-muted text-sm">Create your project, connect with your backers, and turn your vision into
+                    reality.</p>
+            </div>
+
+            <div class="wizard-progress">
+                <div class="wizard-line"></div>
+                <div class="wizard-line-fill" id="wizard-progress-bar" style="width: 0%;"></div>
+
+                <div class="wizard-step active" data-step="1">
+                    <div class="wizard-circle">1</div>
+                    <p class="text-sm font-weight-bold m-0 text-white">Basic Information</p>
+                    <p class="text-xs text-muted">Tell us about your project</p>
+                </div>
+                <div class="wizard-step" data-step="2">
+                    <div class="wizard-circle">2</div>
+                    <p class="text-sm font-weight-bold m-0">Funding Details</p>
+                    <p class="text-xs text-muted">Set your funding goal</p>
+                </div>
+                <div class="wizard-step" data-step="3">
+                    <div class="wizard-circle">3</div>
+                    <p class="text-sm font-weight-bold m-0">Story Details</p>
+                    <p class="text-xs text-muted">Share your story</p>
+                </div>
+                <div class="wizard-step" data-step="4">
+                    <div class="wizard-circle">4</div>
+                    <p class="text-sm font-weight-bold m-0">Creator Info</p>
+                    <p class="text-xs text-muted">Verify your identity</p>
+                </div>
+            </div>
+
+            <form id="campaign-wizard-form" class="max-w-800 mx-auto">
+                <div class="wizard-step-content card p-5 active" id="step-1">
+                    <div class="d-flex align-center gap-3 mb-4">
+                        <i class="fas fa-list-alt text-primary-light text-2xl"></i>
+                        <div>
+                            <h3 class="text-lg">Basic Information</h3>
+                            <p class="text-xs text-muted m-0">Let's start with the basic about your project.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-col">
+                        <div>
+                            <div class="form-group">
+                                <label>Project Title *</label>
+                                <input type="text" id="w-title" required placeholder="Enter your project title">
+                            </div>
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="w-category" required>
+                                    <option value="" disabled selected>Select a category</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Creative">Creative</option>
+                                    <option value="Sustainability">Sustainability</option>
+                                    <option value="Health">Health</option>
+                                    <option value="Education">Education</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Short Description *</label>
+                                <textarea id="w-short-desc" rows="3" required
+                                    placeholder="Write a short description in 1-2 lines..."></textarea>
+                                <div class="text-right text-xs text-muted mt-1">0/150</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label>Cover Image *</label>
+                                <div class="border border-radius-md d-flex flex-column align-center justify-center p-4 text-center"
+                                    style="height: 250px; border-style: dashed;">
+                                    <i class="fas fa-image text-primary-light text-3xl mb-3"></i>
+                                    <p class="text-sm font-weight-bold mb-1">Upload a cover image</p>
+                                    <p class="text-xs text-muted mb-3">Recommended size: 1200x675px<br>JPG, PNG up to
+                                        5MB</p>
+                                    <button type="button" class="btn btn-outline btn-sm">Upload Image</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4 border-top pt-4">
+                        <button type="button" class="btn btn-primary btn-next" data-next="2">Next Step <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="wizard-step-content card p-5" id="step-2" style="display: none;">
+                    <div class="d-flex align-center gap-3 mb-4">
+                        <i class="fas fa-money-bill text-primary-light text-2xl"></i>
+                        <div>
+                            <h3 class="text-lg">Funding Details</h3>
+                            <p class="text-xs text-muted m-0">Set your funding goal and campaign duration.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-3-col">
+                        <div class="form-group">
+                            <label>Funding Goal *</label>
+                            <div class="position-relative">
+                                <span class="position-absolute text-muted"
+                                    style="left: 1rem; top: 50%; transform: translateY(-50%);">$</span>
+                                <input type="number" id="w-goal" required style="padding-left: 2rem;"
+                                    placeholder="e.g. 10,000">
+                            </div>
+                            <p class="text-xs text-muted mt-1">Set the total amount you want to raise</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Minimum Contribution *</label>
+                            <div class="position-relative">
+                                <span class="position-absolute text-muted"
+                                    style="left: 1rem; top: 50%; transform: translateY(-50%);">$</span>
+                                <input type="number" id="w-min" required style="padding-left: 2rem;"
+                                    placeholder="e.g. 10">
+                            </div>
+                            <p class="text-xs text-muted mt-1">Minimum amount backers can contribute</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Campaign Duration *</label>
+                            <select id="w-duration" required>
+                                <option value="30">30 days</option>
+                                <option value="45">45 days</option>
+                                <option value="60">60 days</option>
+                            </select>
+                            <p class="text-xs text-muted mt-1">Choose how long your campaign will run</p>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-between mt-4 border-top pt-4">
+                        <button type="button" class="btn btn-secondary btn-prev" data-prev="1"><i
+                                class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn btn-primary btn-next" data-next="3">Next Step <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="wizard-step-content card p-5" id="step-3" style="display: none;">
+                    <div class="d-flex align-center gap-3 mb-4">
+                        <i class="fas fa-book text-primary-light text-2xl"></i>
+                        <div>
+                            <h3 class="text-lg">Story Details</h3>
+                            <p class="text-xs text-muted m-0">Tell your story and explain why your project matters.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Description *</label>
+                        <textarea id="w-full-desc" rows="4" required
+                            placeholder="Describe your project in detail..."></textarea>
+                        <div class="text-right text-xs text-muted mt-1">0/2000</div>
+                    </div>
+                    <div class="grid-2-col">
+                        <div class="form-group">
+                            <label>Problem & Solution *</label>
+                            <textarea id="w-problem" rows="3" required
+                                placeholder="What problem does your project solve and how?"></textarea>
+                            <div class="text-right text-xs text-muted mt-1">0/1000</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Benefits of the Project *</label>
+                            <textarea id="w-benefits" rows="3" required
+                                placeholder="What impact will your project create?"></textarea>
+                            <div class="text-right text-xs text-muted mt-1">0/1000</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-between mt-4 border-top pt-4">
+                        <button type="button" class="btn btn-secondary btn-prev" data-prev="2"><i
+                                class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn btn-primary btn-next" data-next="4">Next Step <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="wizard-step-content card p-5" id="step-4" style="display: none;">
+                    <div class="d-flex align-center gap-3 mb-4">
+                        <i class="fas fa-user text-primary-light text-2xl"></i>
+                        <div>
+                            <h3 class="text-lg">Creator Information</h3>
+                            <p class="text-xs text-muted m-0">Tell us about yourself and verify your identity.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-col">
+                        <div>
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="w-creator-name" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="w-creator-email" required readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Identity Verification *</label>
+                            <div class="border border-radius-md d-flex flex-column align-center justify-center p-4 text-center"
+                                style="height: 150px; border-style: dashed;">
+                                <i class="fas fa-shield-check text-primary-light text-2xl mb-2"></i>
+                                <p class="text-sm font-weight-bold mb-1">Upload a valid ID</p>
+                                <p class="text-xs text-muted mb-2">Government issued ID, Passport or Driver's
+                                    License<br>JPG, PNG up to 5MB</p>
+                                <button type="button" class="btn btn-outline btn-sm py-1">Upload ID</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-center gap-3 mt-4 p-3 bg-input border-radius-sm">
+                        <i class="fas fa-shield-alt text-primary-light fa-lg"></i>
+                        <div>
+                            <h4 class="text-sm m-0">Your information is safe with us</h4>
+                            <p class="text-xs text-muted m-0">We use bank-level encryption to protect your personal data
+                                and documents.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-between mt-4 border-top pt-4">
+                        <button type="button" class="btn btn-secondary btn-prev" data-prev="3"><i
+                                class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="submit" class="btn btn-primary">Review Campaign <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <p class="text-center text-xs text-muted mt-3">You can review all details before publishing.</p>
+                </div>
+            </form>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page container section-padding">
+            <div class="mb-5 text-center">
+                <span class="text-primary-light text-sm font-weight-bold text-uppercase tracking-wider">GET IN
+                    TOUCH</span>
+                <h1 class="text-4xl mb-3 mt-2">We're Here to <span class="text-primary-light">Help You Succeed</span>
+                </h1>
+                <p class="text-muted text-sm mx-auto max-w-600">Have a question, idea, or need support? Reach out to us
+                    and our team will get back to you as soon as possible.</p>
+            </div>
+
+            <div class="grid-2-col align-start">
+                <div class="card p-5">
+                    <div class="d-flex align-center gap-3 mb-4">
+                        <i class="fas fa-envelope-open-text text-primary-light text-2xl"></i>
+                        <div>
+                            <h3 class="text-lg">Send Us a Message</h3>
+                            <p class="text-xs text-muted m-0">Fill out the form below and we'll get back to you.</p>
+                        </div>
+                    </div>
+                    <form id="contact-form">
+                        <div class="grid-2-col gap-3 mb-3">
+                            <div class="form-group m-0">
+                                <label>Full Name *</label>
+                                <input type="text" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group m-0">
+                                <label>Email Address *</label>
+                                <input type="email" required placeholder="Enter your email address">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject *</label>
+                            <select required>
+                                <option value="" disabled selected>Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Support Request</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea rows="4" required placeholder="Write your message here..."></textarea>
+                            <div class="text-right text-xs text-muted mt-1">0/1000</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message <i
+                                class="fas fa-arrow-right"></i></button>
+                        <p class="text-xs text-muted text-center mt-3"><i class="fas fa-lock"></i> Your information is
+                            safe with us. We never share your data.</p>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="card p-5 mb-4">
+                        <div class="d-flex align-center gap-3 mb-4">
+                            <i class="fas fa-headset text-primary-light text-2xl"></i>
+                            <div>
+                                <h3 class="text-lg">Contact Information</h3>
+                                <p class="text-xs text-muted m-0">Choose the best way to reach us.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-center gap-4 mb-4">
+                            <div class="icon-link bg-input" style="width: 48px; height: 48px;"><i
+                                    class="fas fa-envelope text-primary-light text-xl"></i></div>
+                            <div>
+                                <h4 class="text-sm mb-1">Email Us</h4>
+                                <p class="text-sm text-muted m-0">hello@genzspark.com</p>
+                                <p class="text-xs text-muted">We typically reply within 24 hours</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-center gap-4 mb-4">
+                            <div class="icon-link bg-input" style="width: 48px; height: 48px;"><i
+                                    class="fas fa-phone-alt text-primary-light text-xl"></i></div>
+                            <div>
+                                <h4 class="text-sm mb-1">Call Us</h4>
+                                <p class="text-sm text-muted m-0">+1 (123) 456-7890</p>
+                                <p class="text-xs text-muted">Mon - Fri, 9:00 AM - 6:00 PM PST</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-center gap-4 mb-4">
+                            <div class="icon-link bg-input" style="width: 48px; height: 48px;"><i
+                                    class="fas fa-map-marker-alt text-primary-light text-xl"></i></div>
+                            <div>
+                                <h4 class="text-sm mb-1">Visit Us</h4>
+                                <p class="text-sm text-muted m-0">123 Innovation Drive,<br>San Francisco, CA 94107, USA
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-center gap-4 border-top pt-4">
+                            <h4 class="text-sm m-0">Follow Us</h4>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-0">
+                        <div class="d-flex justify-between align-center p-4 border-bottom">
+                            <div class="d-flex align-center gap-3">
+                                <i class="fas fa-question-circle text-primary-light text-2xl"></i>
+                                <div>
+                                    <h3 class="text-lg">Frequently Asked Questions</h3>
+                                    <p class="text-xs text-muted m-0">Quick answers to common questions.</p>
+                                </div>
+                            </div>
+                            <a href="#" class="text-sm text-primary-light hover-text-primary">View all FAQs <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="accordion">
+                            <div class="accordion-item" onclick="this.classList.toggle('active')">
+                                <div class="accordion-header text-sm">How does crowdfunding work on Genz Spark? <i
+                                        class="fas fa-chevron-down transition"></i></div>
+                                <div class="accordion-content text-sm text-muted">
+                                    <p class="mt-2">It's simple. Creators set a goal and a deadline. If people like the
+                                        project, they can pledge money to make it happen. If the project succeeds in
+                                        reaching its funding goal, all backers' credit cards are charged.</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item" onclick="this.classList.toggle('active')">
+                                <div class="accordion-header text-sm">How do I start a campaign? <i
+                                        class="fas fa-chevron-down transition"></i></div>
+                                <div class="accordion-content text-sm text-muted">
+                                    <p class="mt-2">Click on 'Start Campaign', create an account as a Creator, and
+                                        follow the 4-step wizard to build your project page.</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item" onclick="this.classList.toggle('active')">
+                                <div class="accordion-header text-sm">What are the fees for raising funds? <i
+                                        class="fas fa-chevron-down transition"></i></div>
+                                <div class="accordion-content text-sm text-muted">
+                                    <p class="mt-2">We charge a 5% platform fee, along with standard payment processing
+                                        fees of 3% + $0.30 per pledge.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth Page Placeholder so navigation doesn't break, though we use modal-like auth or direct it -->
+        <section id="auth-page" class="page container section-padding">
+            <!-- Reuse from the previous implementation but simplified for brevity in this rewrite -->
+            <div class="auth-grid">
+                <div class="card p-5" id="login-section">
+                    <h2 class="text-2xl mb-1">Log In</h2>
+                    <p class="text-muted text-sm mb-4">Welcome back!</p>
+                    <form id="login-form">
+                        <div class="form-group"><label>Email</label><input type="email" id="login-email" required></div>
+                        <div class="form-group"><label>Password</label><input type="password" id="login-password"
+                                required></div>
+                        <button type="submit" class="btn btn-primary w-100">Log In</button>
+                    </form>
+                    <p class="text-center mt-3 text-sm">Don't have an account? <a href="#" class="text-primary-light"
+                            onclick="app.toggleAuth('signup')">Sign Up</a></p>
+                </div>
+                <div class="card p-5" id="signup-section" style="display:none;">
+                    <h2 class="text-2xl mb-1">Sign Up</h2>
+                    <p class="text-muted text-sm mb-4">Create an account</p>
+                    <form id="signup-form">
+                        <div class="form-group"><label>Name</label><input type="text" id="signup-name" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group"><label>Password</label><input type="password" id="signup-password"
+                                required></div>
+                        <div class="form-group"><label>Confirm</label><input type="password" id="signup-confirm"
+                                required></div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <div class="d-flex gap-2">
+                                <label class="flex-1"><input type="radio" name="role" value="creator" checked>
+                                    Creator</label>
+                                <label class="flex-1"><input type="radio" name="role" value="backer"> Backer</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                    </form>
+                    <p class="text-center mt-3 text-sm">Already have an account? <a href="#" class="text-primary-light"
+                            onclick="app.toggleAuth('login')">Log In</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page container section-padding">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar card p-4">
+                    <div class="text-center mb-4 border-bottom pb-4">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80"
+                            alt="Profile"
+                            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                        <h3 class="text-lg mb-1" id="dash-user-name">User Name</h3>
+                        <p class="text-xs text-muted m-0"><span id="dash-user-role">Backer</span> <i
+                                class="far fa-heart text-primary-light"></i></p>
+                    </div>
+                    <ul class="dash-nav mb-5">
+                        <li><a href="#" class="dash-nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#" class="dash-nav-link" onclick="app.navigate('gallery')"><i
+                                    class="fas fa-compass"></i> Explore Campaigns</a></li>
+                        <li><a href="#" class="dash-nav-link"><i class="fas fa-check-circle"></i> <span
+                                    id="dash-projects-label">My Backing</span></a></li>
+                        <li><a href="#" class="dash-nav-link text-danger" onclick="app.logout()"><i
+                                    class="fas fa-power-off"></i> Logout</a></li>
+                    </ul>
+                    <div class="card p-4 text-center"
+                        style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, transparent 100%); border-color: rgba(139, 92, 246, 0.3);">
+                        <i class="fas fa-rocket text-primary-light text-2xl mb-3"></i>
+                        <h4 class="text-sm mb-2">Discover ideas.<br>Back change.<br>Create impact.</h4>
+                        <p class="text-xs text-muted mb-3" id="dash-motivational">Your support today can shape a better
+                            tomorrow.</p>
+                        <button class="btn btn-primary w-100 py-2 text-xs" onclick="app.navigate('gallery')">Explore
+                            Campaigns <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="dashboard-main">
+                    <div class="dashboard-header card p-5 mb-4 position-relative" style="overflow: hidden;">
+                        <div class="position-absolute"
+                            style="top: 0; right: 0; width: 60%; height: 100%; background-image: url('images/hero-bg.png?v=2'); background-size: cover; background-position: right; opacity: 0.5; -webkit-mask-image: linear-gradient(to right, transparent, black);">
+                        </div>
+                        <div class="position-relative z-2">
+                            <h2 class="text-3xl mb-1">Welcome back, <br><span class="text-primary-light"
+                                    id="dash-welcome-name">User</span>! 👋</h2>
+                            <p class="text-muted text-sm">Here's what's happening with your support.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-3-col mb-4 gap-3">
+                        <div class="card p-4 d-flex align-center gap-3">
+                            <div class="icon-box bg-input text-primary-light"><i class="fas fa-wallet"></i></div>
+                            <div>
+                                <p class="text-xs text-muted font-weight-bold" id="kpi-1-label">Total Investment</p>
+                                <h3 class="text-xl" id="kpi-1-val">$0</h3>
+                                <p class="text-xs text-muted" id="kpi-1-sub">Across 0 campaigns</p>
+                            </div>
+                        </div>
+                        <div class="card p-4 d-flex align-center gap-3">
+                            <div class="icon-box bg-input text-secondary"><i class="fas fa-rocket"></i></div>
+                            <div>
+                                <p class="text-xs text-muted font-weight-bold" id="kpi-2-label">Active Campaigns</p>
+                                <h3 class="text-xl" id="kpi-2-val">0</h3>
+                                <p class="text-xs text-muted" id="kpi-2-sub">Currently backing</p>
+                            </div>
+                        </div>
+                        <div class="card p-4 d-flex align-center gap-3">
+                            <div class="icon-box bg-input text-success"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <p class="text-xs text-muted font-weight-bold" id="kpi-3-label">Successful Campaigns</p>
+                                <h3 class="text-xl" id="kpi-3-val">0</h3>
+                                <p class="text-xs text-muted" id="kpi-3-sub">Projects made possible</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-col mb-4 gap-3">
+                        <div class="card p-4">
+                            <div class="d-flex justify-between align-center mb-4">
+                                <div>
+                                    <h4 class="text-sm">Money Invested Over Time</h4>
+                                    <p class="text-xs text-muted">Your investment growth over time</p>
+                                </div>
+                                <select class="form-control text-xs" style="width: auto; padding: 4px 8px;">
+                                    <option>This Year</option>
+                                </select>
+                            </div>
+                            <div
+                                style="height: 150px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); position: relative; padding-bottom: 10px; margin-left: 20px;">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                    <path
+                                        d="M0,90 L10,80 L20,70 L30,65 L40,55 L50,45 L60,40 L70,30 L80,25 L90,15 L100,5"
+                                        fill="none" stroke="var(--primary-light)" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card p-4">
+                            <div class="d-flex justify-between align-center mb-4">
+                                <div>
+                                    <h4 class="text-sm">Investment by Category</h4>
+                                    <p class="text-xs text-muted">Where you invest the most</p>
+                                </div>
+                                <select class="form-control text-xs" style="width: auto; padding: 4px 8px;">
+                                    <option>All Time</option>
+                                </select>
+                            </div>
+                            <div class="d-flex align-end justify-between"
+                                style="height: 150px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                                <div class="bar-col">
+                                    <div class="bar" style="height: 80%; background: var(--cat-tech);"></div><span
+                                        class="text-xs text-muted">Tech</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar" style="height: 60%; background: var(--cat-creative);"></div><span
+                                        class="text-xs text-muted">Creative</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar" style="height: 40%; background: var(--cat-sustainability);"></div>
+                                    <span class="text-xs text-muted">Sustain</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar" style="height: 30%; background: var(--cat-education);"></div><span
+                                        class="text-xs text-muted">Health</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar" style="height: 20%; background: var(--cat-health);"></div><span
+                                        class="text-xs text-muted">Edu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-0 mb-4">
+                        <div class="d-flex justify-between align-center p-4 border-bottom">
+                            <h3 class="text-lg" id="table-title">My Backing</h3>
+                            <a href="#" class="text-sm text-primary-light hover-text-primary"
+                                onclick="app.navigate('gallery')">View all <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="w-100 text-left backing-table">
+                                <thead>
+                                    <tr>
+                                        <th>Project</th>
+                                        <th>Category</th>
+                                        <th id="th-amount">Pledged</th>
+                                        <th>Status</th>
+                                        <th>Ending In</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <h3 class="text-lg">Settings</h3>
+                    </div>
+                    <div class="grid-2-col gap-3">
+                        <div class="card p-4 d-flex align-center gap-4">
+                            <div class="icon-box bg-input text-primary-light"><i class="fas fa-user"></i></div>
+                            <div class="flex-1">
+                                <h4 class="text-sm mb-1">Profile Information</h4>
+                                <p class="text-xs text-muted mb-2">Manage your personal details and preferences.</p>
+                                <button class="btn btn-outline btn-sm py-1"
+                                    onclick="window.location.href='edit-profile.html'">Edit Profile <i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="card p-4 d-flex align-center gap-4">
+                            <div class="icon-box bg-input text-primary-light"><i class="fas fa-credit-card"></i></div>
+                            <div class="flex-1">
+                                <h4 class="text-sm mb-1">Payment Methods</h4>
+                                <p class="text-xs text-muted mb-2">Manage your saved cards and payment options.</p>
+                                <button class="btn btn-outline btn-sm py-1"
+                                    onclick="window.location.href='payments.html'">Manage Payments <i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="grid-4-col mb-5">
+                <div>
+                    <div class="logo mb-3">
+                        <div
+                            style="width: 32px; height: 32px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-family: 'Poppins';">
+                            G</div>
+                        <span class="text-white">Genz <span class="text-primary">Spark</span></span>
+                    </div>
+                    <p class="text-muted text-sm mb-4">Empowering ideas.<br>Backing dreams.<br>Building the future
+                        together.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg mb-3">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="app.navigate('gallery')">Explore Projects</a></li>
+                        <li><a href="#" onclick="app.navigate('campaign-wizard')">Start Campaign</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg mb-3">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="app.navigate('about')">About Us</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#" onclick="app.navigate('contact')">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg mb-3">Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope mr-2 text-primary-light"></i>
+                                gunjanjuneja675@gmail.com</a>
+                        </li>
+                        <li><a href="#"><i class="fas fa-phone mr-2 text-primary-light"></i> 7658806607</a></li>
+                        <li class="d-flex gap-2 text-muted text-sm mt-3">
+                            <i class="fas fa-map-marker-alt text-primary-light mt-1"></i>
+                            <span>Gurugram,Haryana<br>India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-xs text-muted border-top pt-4">
+                &copy; 2026 Genz Spark. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Invest Modal -->
+    <div id="invest-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3 id="modal-project-title" class="mb-4">Invest</h3>
+            <div class="form-group">
+                <label>Investment Amount ($)</label>
+                <input type="number" id="invest-amount" min="10" step="10" value="100"
+                    class="form-control text-center font-weight-bold">
+            </div>
+            <div class="d-flex gap-3 mt-4">
+                <button class="btn btn-secondary flex-1" onclick="app.closeModal()">Cancel</button>
+                <button class="btn btn-primary flex-1" id="confirm-invest-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+    <!-- Image Modal -->
+    <div id="image-modal" class="image-modal-overlay">
+        <button id="image-modal-close" class="image-modal-close">&times;</button>
+        <img id="image-modal-content" class="image-modal-content" src="" alt="Enlarged Project Image">
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern CSS Variables for Dark Mode Aesthetics */
+        :root {
+            --bg-main: #0b0e14;
+            --bg-card: #151923;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --secondary: #3b82f6;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* Top Controls: Search Bar & Dropdowns */
+        .controls-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            position: relative;
+            min-width: 280px;
+        }
+
+        .search-bar svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+        }
+
+        .dropdowns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 14px 40px 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+            font-size: 15px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+        }
+
+        select option {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            padding: 10px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-light);
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            align-self: flex-start;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin: 0 0 12px 0;
+            color: var(--text-main);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Funding Progress */
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .progress-info .funded-amount {
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.05);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            border-radius: 4px;
+            position: relative;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Shimmer Effect for Progress */
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Card Footer */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.9rem;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .days-left {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .popularity {
+            color: var(--text-muted);
+        }
+
+        .popularity svg {
+            color: var(--primary-light);
+        }
+
+        /* Empty State */
+        .no-projects {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 2px dashed var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .no-projects svg {
+            width: 48px;
+            height: 48px;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            .search-bar, .dropdowns {
+                width: 100%;
+            }
+            .dropdowns {
+                flex-direction: column;
+            }
+            select {
+                width: 100%;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Explore Campaigns</h1>
+        <p>Discover innovative ideas and back the future.</p>
+    </div>
+
+    <!-- UI Requirements: Search bar + Dropdowns on top. NO filter button -->
+    <div class="controls-container">
+        <div class="controls">
+            <div class="search-bar">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="search-input" placeholder="Search projects by title, description, or tags...">
+            </div>
+            
+            <div class="dropdowns">
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Creativity">Creativity</option>
+                    <option value="Sustainability">Sustainability</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                </select>
+                
+                <select id="sort-select">
+                    <option value="popular">Most Popular</option>
+                    <option value="newest">Recently Added</option>
+                    <option value="funded">Most Funded</option>
+                    <option value="ending">Ending Soon</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container for Projects -->
+    <div class="projects-grid" id="projects-container">
+        <!-- Cards will be dynamically injected here via JavaScript -->
+    </div>
+</div>
+
+<script>
+    /**
+     * 1. Create Project Data (MANDATORY)
+     * - 12 Projects
+     * - 5 Categories: Technology, Creativity, Sustainability, Health, Education
+     * - At least 2 per category
+     * - At least 2 include the keyword "money"
+     * - Required fields: title, category, description, fundedAmount, daysLeft, dateAdded, popularity, tags
+     */
+    const projects = [
+        {
+            title: "Quantum Computing AI Optimizer",
+            category: "Technology",
+            description: "Next-generation artificial intelligence utilizing quantum algorithms to predict market trends and save you money effectively.",
+            fundedAmount: 150000,
+            daysLeft: 12,
+            dateAdded: "2024-03-01",
+            popularity: 95,
+            tags: ["money", "ai", "startup", "quantum"]
+        },
+        {
+            title: "Smart Home Energy Hub",
+            category: "Technology",
+            description: "A centralized IoT hub for complete home automation, engineered to reduce electricity waste.",
+            fundedAmount: 85000,
+            daysLeft: 25,
+            dateAdded: "2024-04-15",
+            popularity: 80,
+            tags: ["iot", "automation", "hardware"]
+        },
+        {
+            title: "FinTech Startup Accelerator",
+            category: "Technology",
+            description: "Seed funding for the next generation of financial apps that help young professionals manage their money.",
+            fundedAmount: 500000,
+            daysLeft: 60,
+            dateAdded: "2024-01-05",
+            popularity: 90,
+            tags: ["money", "fintech", "startup"]
+        },
+        {
+            title: "Eco-Friendly Art Supplies",
+            category: "Creativity",
+            description: "Premium, sustainable paints and canvases crafted entirely from 100% recycled natural materials.",
+            fundedAmount: 12000,
+            daysLeft: 5,
+            dateAdded: "2024-04-20",
+            popularity: 60,
+            tags: ["art", "painting", "green"]
+        },
+        {
+            title: "Digital Creator Masterclass",
+            category: "Creativity",
+            description: "An intensive online bootcamp teaching artists how to monetize their creativity and make money online.",
+            fundedAmount: 45000,
+            daysLeft: 30,
+            dateAdded: "2024-03-10",
+            popularity: 88,
+            tags: ["money", "education", "design", "video"]
+        },
+        {
+            title: "Ocean Plastic Cleanship",
+            category: "Sustainability",
+            description: "Autonomous, solar-powered vessels designed to collect and recycle ocean microplastics at scale.",
+            fundedAmount: 320000,
+            daysLeft: 45,
+            dateAdded: "2024-01-15",
+            popularity: 99,
+            tags: ["ocean", "environment", "clean"]
+        },
+        {
+            title: "Urban Vertical Farming",
+            category: "Sustainability",
+            description: "High-yield aquaponics systems tailored for city rooftops to drastically reduce food transport emissions.",
+            fundedAmount: 95000,
+            daysLeft: 18,
+            dateAdded: "2024-02-28",
+            popularity: 75,
+            tags: ["food", "farming", "urban"]
+        },
+        {
+            title: "Biodegradable Packaging Tech",
+            category: "Sustainability",
+            description: "Replacing harmful single-use plastics with incredibly strong, plant-based mycelium materials.",
+            fundedAmount: 110000,
+            daysLeft: 3,
+            dateAdded: "2024-03-15",
+            popularity: 82,
+            tags: ["green", "packaging", "materials"]
+        },
+        {
+            title: "AI Predictive Health Monitor",
+            category: "Health",
+            description: "A sleek wearable device that uses AI to predict potential health anomalies before they escalate.",
+            fundedAmount: 210000,
+            daysLeft: 8,
+            dateAdded: "2024-04-05",
+            popularity: 92,
+            tags: ["wearable", "ai", "wellness"]
+        },
+        {
+            title: "Accessible Mental Health App",
+            category: "Health",
+            description: "Affordable virtual therapy sessions aimed at providing care while saving money for patients in need.",
+            fundedAmount: 50000,
+            daysLeft: 22,
+            dateAdded: "2024-04-10",
+            popularity: 85,
+            tags: ["money", "mental health", "app", "therapy"]
+        },
+        {
+            title: "Code for Kids Bootcamp",
+            category: "Education",
+            description: "Interactive coding camps bringing programming skills to underprivileged children nationwide.",
+            fundedAmount: 28000,
+            daysLeft: 15,
+            dateAdded: "2024-03-22",
+            popularity: 70,
+            tags: ["coding", "kids", "charity"]
+        },
+        {
+            title: "VR History Lessons",
+            category: "Education",
+            description: "Immersive virtual reality software bringing ancient civilizations to life in modern classrooms.",
+            fundedAmount: 62000,
+            daysLeft: 40,
+            dateAdded: "2024-02-10",
+            popularity: 78,
+            tags: ["vr", "history", "school"]
+        }
+    ];
+
+    // DOM Elements
+    const projectsContainer = document.getElementById('projects-container');
+    const searchInput = document.getElementById('search-input');
+    const categoryFilter = document.getElementById('category-filter');
+    const sortSelect = document.getElementById('sort-select');
+
+    // State Variables
+    let currentCategory = 'All';
+    let currentSearch = '';
+    let currentSort = 'popular';
+
+    // Utility: Format currency
+    const formatCurrency = (amount) => {
+        return new Intl.NumberFormat('en-US', { 
+            style: 'currency', 
+            currency: 'USD',
+            maximumFractionDigits: 0
+        }).format(amount);
+    };
+
+    /**
+     * 7. Render Projects Function
+     * Handles displaying projects into the responsive grid
+     */
+    function renderProjects(data) {
+        // Clear container to prevent duplication
+        projectsContainer.innerHTML = '';
+
+        // Handle empty state
+        if (data.length === 0) {
+            projectsContainer.innerHTML = `
+                <div class="no-projects">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p>No projects found matching your criteria.</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Render Cards
+        data.forEach(project => {
+            // Calculate a dummy progress percentage for UI (assuming $200k target max)
+            const goalTarget = Math.max(project.fundedAmount * 1.5, 100000); 
+            const progress = Math.min((project.fundedAmount / goalTarget) * 100, 100);
+            
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            card.innerHTML = `
+                <span class="card-category">${project.category}</span>
+                <h3 class="card-title">${project.title}</h3>
+                <p class="card-desc">${project.description}</p>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Funded</span>
+                        <span class="funded-amount">${formatCurrency(project.fundedAmount)}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-item days-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>${project.daysLeft} days left</span>
+                    </div>
+                    <div class="footer-item popularity">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                        <span>${project.popularity} pop</span>
+                    </div>
+                </div>
+            `;
+            
+            projectsContainer.appendChild(card);
+        });
+    }
+
+    /**
+     * 7. Category Filter Function
+     */
+    function filterByCategory(category) {
+        currentCategory = category;
+        applyFiltersAndSort();
+    }
+
+    /**
+     * 7. Search Function
+     */
+    function searchProjects(query) {
+        currentSearch = query.toLowerCase().trim();
+        applyFiltersAndSort();
+    }
+
+    /**
+     * 7. Sorting Function
+     */
+    function sortProjects(type) {
+        currentSort = type;
+        applyFiltersAndSort();
+    }
+
+    /**
+     * Centralized function to handle filtering and sorting pipelines
+     */
+    function applyFiltersAndSort() {
+        let filtered = projects;
+
+        // 2. Filter By Category
+        if (currentCategory !== 'All') {
+            filtered = filtered.filter(p => p.category === currentCategory);
+        }
+
+        // 3. Filter By Search (Title, Description, Tags)
+        if (currentSearch !== '') {
+            filtered = filtered.filter(p => 
+                p.title.toLowerCase().includes(currentSearch) ||
+                p.description.toLowerCase().includes(currentSearch) ||
+                p.tags.some(tag => tag.toLowerCase().includes(currentSearch))
+            );
+        }
+
+        // 4. Sort Projects
+        filtered.sort((a, b) => {
+            switch (currentSort) {
+                case 'popular': // Most Popular
+                    return b.popularity - a.popularity;
+                case 'newest': // Recently Added
+                    return new Date(b.dateAdded) - new Date(a.dateAdded);
+                case 'funded': // Most Funded
+                    return b.fundedAmount - a.fundedAmount;
+                case 'ending': // Ending Soon
+                    return a.daysLeft - b.daysLeft;
+                default:
+                    return 0;
+            }
+        });
+
+        // 7. Render manipulated DOM
+        renderProjects(filtered);
+    }
+
+    // Event Listeners attached via JavaScript DOM manipulation
+    searchInput.addEventListener('input', (e) => {
+        searchProjects(e.target.value);
+    });
+
+    categoryFilter.addEventListener('change', (e) => {
+        filterByCategory(e.target.value);
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+        sortProjects(e.target.value);
+    });
+
+    // 8. Default Behavior: Show all projects on page load
+    applyFiltersAndSort();
+
+</script>
+</body>
+</html>
